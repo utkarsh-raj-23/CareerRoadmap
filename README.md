@@ -1,5 +1,15 @@
 # 🚀 AI Career Assistance — Full Stack Intelligent Career Platform
 
+<div align="center">
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)](https://career-roadmap-assistance-edwy.vercel.app)
+[![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://careerroadmap-fi55.onrender.com)
+[![AI Microservice](https://img.shields.io/badge/AI_Service-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://careerroadmap-1.onrender.com)
+
+🔗 **Live Deployment:** [https://career-roadmap-assistance-edwy.vercel.app](https://career-roadmap-assistance-edwy.vercel.app)
+
+</div>
+
 AI Career Assistance is an enterprise-grade career planning, resume intelligence, and skills acceleration system. It couples a **Spring Boot 4 (Java 21)** microservice backend, an asynchronous **Python FastAPI AI Microservice** powered by **Google Gemini (`gemini-3.8-flash`)**, and a modern **React 19 + Tailwind CSS** dark-themed frontend.
 
 ---
