@@ -95,13 +95,18 @@ public class AuthController {
     public ResponseEntity<Map<String, Object>> getCurrentUser(
             Authentication authentication) {
 
+        java.util.List<String> authorities = authentication.getAuthorities()
+                .stream()
+                .map(GrantedAuthority::getAuthority)
+                .toList();
+
+        String role = authorities.contains("ROLE_ADMIN") ? "ADMIN" : "STUDENT";
+
         return ResponseEntity.ok(
                 Map.of(
                         "email", authentication.getName(),
-                        "authorities", authentication.getAuthorities()
-                                .stream()
-                                .map(GrantedAuthority::getAuthority)
-                                .toList()
+                        "authorities", authorities,
+                        "role", role
                 )
         );
     }

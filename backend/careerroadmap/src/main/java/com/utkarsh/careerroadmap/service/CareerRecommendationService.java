@@ -214,6 +214,13 @@ public class CareerRecommendationService {
                 .map(ss -> ss.getSkill().getName())
                 .toList();
 
+        if (skillNames.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "No skills found for your profile. Please add skills under 'My Skills' before running semantic gap analysis."
+            );
+        }
+
         SemanticSkillAnalysisRequest request = new SemanticSkillAnalysisRequest(
                 null,
                 skillNames,

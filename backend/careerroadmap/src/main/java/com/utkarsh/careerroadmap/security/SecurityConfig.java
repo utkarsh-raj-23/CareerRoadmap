@@ -41,15 +41,24 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-    configuration.setAllowedOriginPatterns(List.of(
-    "http://localhost:*",
-    "http://127.0.0.1:*",
-    "https://*.vercel.app"
-));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
+        configuration.setAllowedOriginPatterns(List.of(
+                "http://localhost:[*]",
+                "http://127.0.0.1:[*]",
+                "https://*.vercel.app",
+                "https://career-roadmap-assistance-edwy.vercel.app",
+                "https://*.onrender.com",
+                "*"
+        ));
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH", "HEAD"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
-        configuration.setExposedHeaders(List.of(HttpHeaders.SET_COOKIE));
+        configuration.setExposedHeaders(List.of(
+                HttpHeaders.SET_COOKIE,
+                HttpHeaders.AUTHORIZATION,
+                "Access-Control-Allow-Origin",
+                "Access-Control-Allow-Credentials"
+        ));
+        configuration.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
@@ -78,9 +87,14 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR)
                         .permitAll()
 
+                        // Allow all preflight OPTIONS requests
+                        .requestMatchers(HttpMethod.OPTIONS, "/**")
+                        .permitAll()
+
                         // Public authentication endpoints
                         .requestMatchers(
                                 "/api/auth/register",
+                                "/api/auth/register/**",
                                 "/api/auth/login",
                                 "/api/auth/logout"
                         ).permitAll()

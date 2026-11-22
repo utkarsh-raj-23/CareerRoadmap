@@ -121,7 +121,8 @@ public class AuthService {
                 "Login successful",
                 token,
                 user.getEmail(),
-                user.getFullName()
+                user.getFullName(),
+                user.getRole() != null ? user.getRole().name() : "STUDENT"
         );
     }
 }
